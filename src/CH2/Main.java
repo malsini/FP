@@ -10,6 +10,12 @@ void main() {
         }
     };
 
-    System.out.println(triple.apply(2));
+    Function square = new Function() {
+        public int apply(int arg) {
+            return arg * arg ;
+        }
+    };
+
+    System.out.println(square.apply(triple.apply(2)));
 
 }
