@@ -38,6 +38,11 @@ public class Main {
 
         System.out.println(mult.apply(2).apply(3));
 
+        Function<Float, Function<Float, Function<Float, Float>>> mediaTreNumeri =
+                 x -> y-> z -> (x+y+z) / 3.0f;
+
+        System.out.println(mediaTreNumeri.apply(2.0f).apply(3.1f).apply(4.2f));
+
     }
 
 }
