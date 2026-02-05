@@ -31,8 +31,11 @@ public class Main {
             }
         };
 
+        // realizza applicativamente f1(f2(x)
         System.out.println(square.apply(triple.apply(2)));
 
+        // restituisce una funzione composizione e poi
+        // la applica ad x
         System.out.println(compose(square, triple).apply(2));
 
     }
