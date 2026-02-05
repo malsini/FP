@@ -1,7 +1,5 @@
 package CH2;
 
-import CH2.Function;
-
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 
@@ -17,7 +15,7 @@ public class Main {
         };
     }
 
-    public static void main(String[] args) {
+    static void main() {
 
         Function triple = new Function() {
             public int apply(int arg) {
@@ -34,7 +32,7 @@ public class Main {
         // realizza applicativamente f1(f2(x)
         System.out.println(square.apply(triple.apply(2)));
 
-        // restituisce una funzione composizione e poi
+        // restituisce una funzione composizione di due funzioni parametro e poi
         // la applica ad x
         System.out.println(compose(square, triple).apply(2));
 
