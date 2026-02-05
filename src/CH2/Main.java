@@ -1,21 +1,40 @@
+package CH2;
+
 import CH2.Function;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
 
-    Function triple = new Function() {
-        public int apply(int arg) {
-            return arg * 3 ;
-        }
-    };
+public class Main {
 
-    Function square = new Function() {
-        public int apply(int arg) {
-            return arg * arg ;
-        }
-    };
+    // creo una netodo che restituisce una nuova funzione che compone applicativamente
+    // due funzioni
+    public static Function compose(final Function f1, final Function f2) {
+        return new Function() {
+            public int apply(int arg) {
+                return f1.apply(f2.apply(arg));
+            }
+        };
+    }
 
-    System.out.println(square.apply(triple.apply(2)));
+    public static void main(String[] args) {
+
+        Function triple = new Function() {
+            public int apply(int arg) {
+                return arg * 3;
+            }
+        };
+
+        Function square = new Function() {
+            public int apply(int arg) {
+                return arg * arg;
+            }
+        };
+
+        System.out.println(square.apply(triple.apply(2)));
+
+        System.out.println(compose(square, triple).apply(2));
+
+    }
 
 }
