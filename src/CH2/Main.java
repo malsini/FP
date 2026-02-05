@@ -7,9 +7,11 @@ public class Main {
 
     // creo una netodo che restituisce una nuova funzione che compone applicativamente
     // due funzioni
-    public static Function compose(final Function f1, final Function f2) {
-        return new Function() {
-            public int apply(int arg) {
+    public static Function<Integer, Integer> compose(
+            final Function<Integer, Integer> f1,
+            final Function<Integer, Integer> f2) {
+        return new Function<Integer, Integer>() {
+            public Integer apply(Integer arg) {
                 return f1.apply(f2.apply(arg));
             }
         };
@@ -17,14 +19,16 @@ public class Main {
 
     static void main() {
 
-        Function triple = new Function() {
-            public int apply(int arg) {
+        Function<Integer, Integer> triple =
+                new Function<Integer, Integer>() {
+            public Integer apply(Integer arg) {
                 return arg * 3;
             }
         };
 
-        Function square = new Function() {
-            public int apply(int arg) {
+        Function<Integer, Integer> square =
+                new Function<Integer, Integer>() {
+            public Integer apply(Integer arg) {
                 return arg * arg;
             }
         };
