@@ -28,6 +28,16 @@ public class Main {
         // la applica ad x
         System.out.println(compose(square, triple).apply(2));
 
+        Function<Integer, Function<Integer, Integer>> add =
+                x -> y-> x + y;
+
+        System.out.println(add.apply(2).apply(3));
+
+        Function<Integer, Function<Integer, Integer>> mult =
+                x -> y-> x * y;
+
+        System.out.println(mult.apply(2).apply(3));
+
     }
 
 }
