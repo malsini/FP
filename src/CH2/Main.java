@@ -10,28 +10,16 @@ public class Main {
     public static Function<Integer, Integer> compose(
             final Function<Integer, Integer> f1,
             final Function<Integer, Integer> f2) {
-        return new Function<Integer, Integer>() {
-            public Integer apply(Integer arg) {
-                return f1.apply(f2.apply(arg));
-            }
-        };
+        return arg -> f1.apply(f2.apply(arg));
     }
 
     static void main() {
 
         Function<Integer, Integer> triple =
-                new Function<Integer, Integer>() {
-            public Integer apply(Integer arg) {
-                return arg * 3;
-            }
-        };
+                arg -> arg * 3;
 
         Function<Integer, Integer> square =
-                new Function<Integer, Integer>() {
-            public Integer apply(Integer arg) {
-                return arg * arg;
-            }
-        };
+                arg -> arg * arg;
 
         // realizza applicativamente f1(f2(x)
         System.out.println(square.apply(triple.apply(2)));
