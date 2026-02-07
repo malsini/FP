@@ -43,6 +43,14 @@ public class Main {
 
         System.out.println(mediaTreNumeri.apply(2.0f).apply(3.1f).apply(4.2f));
 
+
+        Function< Function<Integer, Integer>, // OUT
+        /* due param funzioni IN*/
+                Function<Function<Integer, Integer>, Function<Integer, Integer>>> compose1 =
+                x -> y-> z -> x.apply(y.apply(z));
+
+        //System.out.println(compose1(triple, square).apply(2));
+
     }
 
 }
